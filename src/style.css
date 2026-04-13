@@ -1,0 +1,416 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', 'Montserrat', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* АНИМИРОВАННЫЙ ГРАДИЕНТНЫЙ ФОН */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: linear-gradient(125deg, #0b1120, #141b3b, #1a1f3a, #0e1a2f, #1b1f45);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animated-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 40%, rgba(100, 80, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ГЛАВНЫЙ ЗАГОЛОВОК */
+.hero-title {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.2rem, 8vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #FFFFFF, #C0B9FF, #8F9BFF, #A5B3FF);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    animation: titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { opacity: 0.95; text-shadow: 0 0 2px rgba(255,255,255,0.2);}
+    100% { opacity: 1; text-shadow: 0 0 15px rgba(120, 100, 255, 0.5);}
+}
+
+.subtitle {
+    text-align: center;
+    color: #b9c7ff;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px dashed rgba(255,255,255,0.2);
+    display: inline-block;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+/* КАРТОЧКИ И СЕТКА */
+.features-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.card {
+    background: rgba(15, 20, 45, 0.65);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    padding: 1.5rem 1.8rem;
+    width: 300px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(110, 130, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(160, 180, 255, 0.7);
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
+    background: rgba(25, 30, 60, 0.75);
+}
+
+/* МЕСТА ДЛЯ КАРТИНОК — эффекты наведения: увеличение + яркость + легкое покачивание */
+.img-wrapper {
+    margin-bottom: 1.2rem;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.card-img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 1rem;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+/* Увеличение, яркость и покачивание при наведении на картинку */
+.card-img:hover {
+    transform: scale(1.1) rotate(2deg);
+    filter: brightness(1.2) contrast(1.08);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Дополнительный эффект для родительского блока */
+.img-wrapper:hover {
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    background: linear-gradient(120deg, #F4F6FF, #C7D0FF);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    color: #e0e6ff;
+    font-weight: 500;
+    line-height: 1.4;
+    font-size: 0.95rem;
+}
+
+.highlight {
+    color: #FDE16D;
+    font-weight: bold;
+}
+
+/* СТАТИСТИКА */
+.stat-block {
+    background: rgba(5, 10, 30, 0.65);
+    backdrop-filter: blur(8px);
+    border-radius: 2rem;
+    padding: 1.8rem 2rem;
+    margin: 1.5rem 0 2rem;
+    border-left: 5px solid #6c5ce7;
+    text-align: center;
+}
+
+.stat-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: white;
+    line-height: 1.5;
+}
+
+.stat-text span {
+    font-size: 1.7rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD966, #FFB347);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* КНОПКИ */
+.link-button {
+    display: inline-block;
+    background: linear-gradient(95deg, #5f6eff, #3b41c5);
+    padding: 0.8rem 1.8rem;
+    border-radius: 60px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s;
+    margin-top: 0.8rem;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.link-button:hover {
+    transform: scale(1.02);
+    background: linear-gradient(95deg, #7a87ff, #5259e0);
+    box-shadow: 0 12px 24px rgba(70, 80, 200, 0.4);
+}
+
+.free-btn {
+    background: linear-gradient(95deg, #ff8c5a, #e95e2a);
+}
+
+.free-btn:hover {
+    background: linear-gradient(95deg, #ffa07a, #ff6b3a);
+}
+
+/* БЕСПЛАТНЫЙ УРОК */
+.free-lesson {
+    background: linear-gradient(115deg, #292e5e, #161c44);
+    border-radius: 2rem;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.free-lesson h3 {
+    font-size: 1.8rem;
+    color: #ffea9e;
+    margin-bottom: 0.8rem;
+}
+
+.free-lesson p {
+    color: #eef3ff;
+    margin-bottom: 0.5rem;
+}
+
+/* ОТЗЫВЫ */
+.reviews-section {
+    margin-top: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #edf2ff;
+    letter-spacing: -0.3px;
+}
+
+.reviews-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.8rem;
+}
+
+.review-card {
+    background: rgba(22, 28, 55, 0.7);
+    backdrop-filter: blur(8px);
+    border-radius: 1.5rem;
+    padding: 1.4rem 1.5rem;
+    width: 300px;
+    border: 1px solid rgba(130, 140, 240, 0.4);
+    transition: all 0.3s ease;
+}
+
+.review-card:hover {
+    background: rgba(35, 42, 75, 0.85);
+    transform: translateY(-5px);
+    border-color: rgba(160, 180, 255, 0.6);
+}
+
+.review-text {
+    font-style: italic;
+    color: #cfdcff;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+}
+
+.review-author {
+    font-weight: bold;
+    color: #ffde9c;
+}
+
+/* ИНФОРМАЦИОННАЯ ССЫЛКА */
+.info-link {
+    text-align: center;
+    margin: 2rem 0 1.5rem;
+}
+
+.main-link {
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+}
+
+.info-text {
+    margin-top: 1rem;
+    color: #b9c4ff;
+    font-size: 0.95rem;
+}
+
+/* ДОПОЛНИТЕЛЬНЫЕ ИЗОБРАЖЕНИЯ */
+.extra-images {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 2.5rem 0 1.5rem;
+}
+
+.extra-img-item {
+    text-align: center;
+}
+
+.img-wrapper.small {
+    width: 130px;
+    margin: 0 auto;
+}
+
+.img-wrapper.small .card-img {
+    max-width: 120px;
+}
+
+.extra-img-item p {
+    color: #ccd6ff;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: #99a4dd;
+    font-size: 0.8rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.2rem;
+    }
+    
+    .card, .review-card {
+        width: 100%;
+        max-width: 340px;
+    }
+    
+    .stat-text {
+        font-size: 1rem;
+    }
+    
+    .free-lesson h3 {
+        font-size: 1.4rem;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+    }
+    
+    .extra-images {
+        gap: 1rem;
+    }
+    
+    .img-wrapper.small {
+        width: 100px;
+    }
+}
+
+/* Анимация появления */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .stat-block, .free-lesson, .review-card, .extra-img-item, .hero-title {
+    animation: fadeUp 0.7s ease backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.stat-block { animation-delay: 0.15s; }
+.free-lesson { animation-delay: 0.2s; }
+.review-card:nth-child(1) { animation-delay: 0.1s; }
+.review-card:nth-child(2) { animation-delay: 0.2s; }
+.review-card:nth-child(3) { animation-delay: 0.3s; }
